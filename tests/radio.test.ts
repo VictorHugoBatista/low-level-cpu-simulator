@@ -36,8 +36,16 @@ describe("preferência da rádio", () => {
 });
 
 describe("streams e fallback das estações", () => {
-  it("a lista traz a ordem do plano: SomaFM primeiro (25 anos no ar), Nightride por último", () => {
-    expect(ESTACOES.map((e) => e.id)).toEqual(["u80s", "vaporwaves", "nightride"]);
+  it("a lista traz a ordem do plano: SomaFM primeiro (25 anos no ar), Nightride e Datawave por último", () => {
+    expect(ESTACOES.map((e) => e.id)).toEqual(["u80s", "vaporwaves", "nightride", "datawave"]);
+  });
+
+  it("Datawave é canal da Nightride FM: mesmo host de stream da estação principal", () => {
+    const nightride = streamDaEstacao("nightride", 0);
+    const datawave = streamDaEstacao("datawave", 0);
+    expect(datawave).toBeDefined();
+    expect(new URL(datawave!).host).toBe(new URL(nightride!).host);
+    expect(datawave).toContain("datawave");
   });
 
   it("tentativa 0 é a primária; as seguintes são os espelhos de fallback", () => {
