@@ -42,6 +42,11 @@ export const ESTACOES: EstacaoRadio[] = [
     nome: "Nightride FM",
     streams: ["https://stream.nightride.fm/nightride.mp3"],
   },
+  {
+    id: "datawave",
+    nome: "Datawave · Nightride FM",
+    streams: ["https://stream.nightride.fm/datawave.mp3"],
+  },
 ];
 
 export interface PreferenciaRadio {
